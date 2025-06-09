@@ -1,4 +1,6 @@
-# Rock, Paper, Scissors
+# Rock, Paper, Scissors (Resolution)
+
+# Original
 
 Rock, paper, scissors is a known game where N people make symbols with their hands at the same time to try to beat one another according to the following rules:
 
@@ -27,3 +29,21 @@ Rock, paper, scissors is a known game where N people make symbols with their han
 ## Extra
 
 - Scale to more than 2 players keeping the constraints.
+
+# Solution
+
+I used a map that sets which one beats the other.
+```
+winnerLoserMap
++--- - beats -> ------+
+| rock     | scissors |
+| paper    | rock     |
+| scissors | paper    |
++---------------------+
+```
+
+If the first player's move is the key in the map and the second player's move matches the value, then the first player wins.
+
+If the second player's move is the key in the map and the first player's move matches the value, then the first player wins.
+
+Otherwise, both moves are the same, and there was a draw, assuming the input validation passed.
