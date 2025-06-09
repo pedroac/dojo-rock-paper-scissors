@@ -29,12 +29,13 @@ class RockPaperScissors
             throw new Exception("Invalid choice. Valid choices are: " . implode(', ', array_keys(self::$winnerLoserMap)));
         }
 
-        if ($player1 === $player2) {
-            return 'Draw';
+        if (self::$winnerLoserMap[$player1] === $player2) {
+            return "Player 1 wins: {$player1} beats {$player2}";
+        }
+        if (self::$winnerLoserMap[$player2] === $player1) {
+            return "Player 2 wins: {$player2} beats {$player1}";
         }
 
-        return self::$winnerLoserMap[$player1] === $player2 ? 
-            "Player 1 wins: {$player1} beats {$player2}" : 
-            "Player 2 wins: {$player2} beats {$player1}";
+        return 'Draw';
     }
 }

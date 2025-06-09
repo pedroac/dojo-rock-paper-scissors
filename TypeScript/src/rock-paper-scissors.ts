@@ -1,3 +1,5 @@
+import { assert } from "console";
+
 export class RockPaperScissors {
   private readonly winnerLoserMap = {
     rock: 'scissors',
@@ -17,10 +19,6 @@ export class RockPaperScissors {
       throw 'Invalid choice. Valid choices are: ' + Object.keys(this.winnerLoserMap).join(', ');
     }
 
-    if (player1 === player2) {
-      return 'Draw';
-    }
-
     if (this.winnerLoserMap[player1] === player2) {
       return `Player 1 wins: ${player1} beats ${player2}`;
     }
@@ -29,6 +27,6 @@ export class RockPaperScissors {
       return `Player 2 wins: ${player2} beats ${player1}`;
     }
 
-    return 'Invalid input';
+    return 'Draw';
   }
 }
